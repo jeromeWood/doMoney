@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.shop.policy.query.mapper.PolicyQueryMapper">
+  <select id="selectPolicies" parameterType="map" resultType="map">
+    SELECT policy_no AS policyNo,
+           org_code  AS orgCode,
+           holder_name AS holderName,
+           status
+      FROM t_grp_policy
+     WHERE 1 = 1
+    <if test="policyNo != null and policyNo != ''">
+       AND policy_no = #{policyNo}
+    </if>
+    <if test="orgCode != null and orgCode != ''">
+       AND org_code = #{orgCode}
+    </if>
+     ORDER BY policy_no
+  </select>
+</mapper>
